@@ -1,3 +1,18 @@
+const english = document.documentElement.lang === 'en';
+document.querySelectorAll('.language a').forEach(link => {
+  link.addEventListener('click', event => {
+    document.cookie = 'ema_lang=' + link.lang + '; Path=/; Max-Age=31536000; SameSite=Lax';
+    if (link.lang === document.documentElement.lang) {
+      event.preventDefault();
+      return;
+    }
+    const target = new URL(link.getAttribute('href'), location.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    link.href = target.href;
+  });
+});
+
 /**
  * EMA Solution — Optim Analyzer
  * Interactions:
@@ -85,7 +100,7 @@ const FORM_CONFIG = {
     cancelAnimationFrame(rafId);
     lastFrameTime = 0;
     toggleButtons.forEach((btn) => {
-      btn.textContent = isPaused ? 'Lecture' : 'Pause';
+      btn.textContent = isPaused ? (english ? 'Play' : 'Lecture') : 'Pause';
       btn.setAttribute('aria-pressed', String(isPaused));
     });
     if (isRunning()) {
@@ -436,18 +451,18 @@ const FORM_CONFIG = {
   function getErrorMessage(field) {
     const v = field.validity;
     if (v.valueMissing) {
-      if (field.name === 'full_name') return 'Veuillez indiquer votre nom complet.';
-      if (field.name === 'email') return 'Veuillez saisir votre adresse email professionnelle.';
-      if (field.name === 'company') return 'Veuillez indiquer le nom de votre organisation ou opérateur.';
-      return 'Ce champ est requis.';
+      if (field.name === 'full_name') return (english ? 'Enter your full name.' : 'Veuillez indiquer votre nom complet.');
+      if (field.name === 'email') return (english ? 'Enter your work email address.' : 'Veuillez saisir votre adresse email professionnelle.');
+      if (field.name === 'company') return (english ? 'Enter the name of your company or mobile operator.' : 'Veuillez indiquer le nom de votre organisation ou opérateur.');
+      return (english ? 'This field is required.' : 'Ce champ est requis.');
     }
     if (v.typeMismatch && field.type === 'email') {
-      return 'Veuillez saisir une adresse email valide (ex. prenom.nom@operateur.com).';
+      return (english ? 'Enter a valid email address, such as name@operator.com.' : 'Veuillez saisir une adresse email valide (ex. prenom.nom@operateur.com).');
     }
     if (v.tooShort) {
-      return `Veuillez saisir au moins ${field.minLength} caractères.`;
+      return (english ? `Enter at least ${field.minLength} characters.` : `Veuillez saisir au moins ${field.minLength} caractères.`);
     }
-    return field.validationMessage || 'Veuillez vérifier ce champ.';
+    return field.validationMessage || (english ? 'Check this field.' : 'Veuillez vérifier ce champ.');
   }
 
   function validateField(field) {
@@ -479,7 +494,17 @@ const FORM_CONFIG = {
 
   function buildSummaryText(data) {
     const selectedModules = data.getAll('modules');
-    const lines = [
+    const lines = english ? [
+      'Optim Analyzer demo request (EMA Solution)',
+      'Name: ' + data.get('full_name'),
+      'Email: ' + data.get('email'),
+      'Operator / Company: ' + data.get('company'),
+      'Phone: ' + (data.get('phone') || 'Not provided'),
+      'Modules: ' + (selectedModules.join(', ') || 'General overview'),
+      '',
+      'Questions or requirements',
+      String(data.get('message') || 'None specified').trim(),
+    ] : [
       'Demande de démonstration — Optim Analyzer (EMA Solution)',
       '-------------------------------------------------------',
       `Nom : ${data.get('full_name') || ''}`,
@@ -526,8 +551,8 @@ const FORM_CONFIG = {
       firstInvalid.focus();
       renderStatus(
         'error',
-        'Certains champs doivent être complétés.',
-        'Veuillez corriger les informations indiquées ci-dessus avant d’envoyer votre demande.'
+        (english ? 'Some fields need your attention.' : 'Certains champs doivent être complétés.'),
+        (english ? 'Check the highlighted fields before submitting your request.' : 'Veuillez corriger les informations indiquées ci-dessus avant d’envoyer votre demande.')
       );
       return;
     }
@@ -539,7 +564,7 @@ const FORM_CONFIG = {
     if (FORM_CONFIG.endpoint) {
       submitBtn.disabled = true;
       const prevLabel = submitBtn.textContent;
-      submitBtn.textContent = 'Envoi en cours…';
+      submitBtn.textContent = (english ? 'Sending…' : 'Envoi en cours…');
 
       try {
         const payload = {
@@ -560,14 +585,14 @@ const FORM_CONFIG = {
         form.reset();
         renderStatus(
           'success',
-          'Votre demande de démo a bien été transmise.',
-          'Notre équipe reviendra vers vous rapidement pour planifier une session adaptée à vos cas d’usage radio.'
+          (english ? 'Your demo request has been sent.' : 'Votre demande de démo a bien été transmise.'),
+          (english ? 'Our team will contact you to schedule a demo that covers your use cases.' : 'Notre équipe reviendra vers vous rapidement pour planifier une session adaptée à vos cas d’usage radio.')
         );
       } catch {
         renderStatus(
           'error',
-          'Impossible d’envoyer la demande pour le moment.',
-          `Vérifiez votre connexion ou contactez-nous directement à ${FORM_CONFIG.recipientEmail}.`
+          (english ? 'We could not send your request.' : 'Impossible d’envoyer la demande pour le moment.'),
+          (english ? `Check your connection or email ${FORM_CONFIG.recipientEmail}.` : `Vérifiez votre connexion ou contactez-nous directement à ${FORM_CONFIG.recipientEmail}.`)
         );
       } finally {
         submitBtn.disabled = false;
@@ -578,7 +603,7 @@ const FORM_CONFIG = {
 
     // Mode 2 : Mode statique prêt à l'emploi (mailto pré-rempli + copie en 1 clic)
     const subject = encodeURIComponent(
-      `Demande de démo Optim Analyzer — ${formData.get('company') || formData.get('full_name')}`
+      (english ? `Optim Analyzer demo request — ${formData.get('company') || formData.get('full_name')}` : `Demande de démo Optim Analyzer — ${formData.get('company') || formData.get('full_name')}`)
     );
     const body = encodeURIComponent(summaryText);
     const mailtoHref = `mailto:${FORM_CONFIG.recipientEmail}?subject=${subject}&body=${body}`;
@@ -589,18 +614,18 @@ const FORM_CONFIG = {
     const mailLink = document.createElement('a');
     mailLink.className = 'btn btn--dark btn--sm';
     mailLink.href = mailtoHref;
-    mailLink.textContent = 'Ouvrir dans ma messagerie';
+    mailLink.textContent = (english ? 'Open email app' : 'Ouvrir dans ma messagerie');
 
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'btn btn--outline-light btn--sm';
-    copyBtn.textContent = 'Copier le récapitulatif';
+    copyBtn.textContent = (english ? 'Copy summary' : 'Copier le récapitulatif');
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(summaryText);
-        copyBtn.textContent = 'Récapitulatif copié ✓';
+        copyBtn.textContent = (english ? 'Summary copied ✓' : 'Récapitulatif copié ✓');
       } catch {
-        copyBtn.textContent = 'Copie non disponible';
+        copyBtn.textContent = (english ? 'Copy unavailable' : 'Copie non disponible');
       }
     });
 
@@ -608,8 +633,10 @@ const FORM_CONFIG = {
 
     renderStatus(
       'success',
-      'Votre demande est prête à être envoyée.',
-      `Cliquez sur le bouton ci-dessous pour ouvrir votre messagerie vers ${FORM_CONFIG.recipientEmail} avec toutes vos informations pré-remplies (ou configurez FORM_CONFIG.endpoint dans app.js pour un envoi direct).`,
+      (english ? 'Your request is ready to send.' : 'Votre demande est prête à être envoyée.'),
+      english
+        ? `Open your email app to review and send your request to ${FORM_CONFIG.recipientEmail}.`
+        : `Ouvrez votre messagerie pour vérifier et envoyer votre demande à ${FORM_CONFIG.recipientEmail}.`,
       actions
     );
   });

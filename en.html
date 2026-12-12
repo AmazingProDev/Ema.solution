@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optim Analyzer by EMA Solution | 4G and 5G Network Optimization</title>
+  <meta name="description" content="EMA Solution’s Optim Analyzer detects service degradation in Nemo and TEMS drive tests, compares mobile operators, investigates complaints and models radio coverage.">
+  <meta name="theme-color" content="#08192d">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="EMA Solution">
+  <meta property="og:title" content="Optim Analyzer — EMA Solution">
+  <meta property="og:description" content="Automated drive test analysis, 4G and 5G benchmarking, complaint investigation and radio coverage simulation.">
+  <meta property="og:image" content="visuel1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Preload LCP Hero Map -->
+  <link rel="preload" as="image" href="assets/img/zone-1545w.webp" imagesrcset="assets/img/zone-800w.webp 800w, assets/img/zone-1545w.webp 1545w" imagesizes="(max-width: 640px) 100vw, 62vw" fetchpriority="high" type="image/webp">
+
+  <!-- Typography (non-blocking preconnect + display=swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Optim Analyzer",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "EMA Solution"
+    },
+    "description": "Automated drive test analysis, 4G and 5G benchmarking, complaint investigation and radio coverage simulation."
+  }
+  </script>
+  <link rel="alternate" hreflang="fr" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="haut">
+    <div class="container nav-bar">
+      <a class="brand" href="#haut" aria-label="EMA Solution home">
+        <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0c2139" stroke="#72f4c1" stroke-opacity="0.35" stroke-width="2"/>
+          <path d="M32 32L49 17A22.5 22.5 0 0 1 54.5 32H32Z" fill="#72f4c1"/>
+          <path d="M32 32L15 47A22.5 22.5 0 0 1 9.5 32H32Z" fill="#21acfa" fill-opacity="0.88"/>
+          <path d="M32 32L24 11A22.5 22.5 0 0 1 40 11L32 32Z" fill="#72f4c1" fill-opacity="0.35"/>
+          <circle cx="32" cy="32" r="5" fill="#ffffff"/>
+        </svg>
+        <span><strong class="brand__accent">EMA</strong> Solution</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#modules">Modules</a></li>
+          <li><a href="#methode">Workflow</a></li>
+          <li><a href="#expertise">RF expertise</a></li>
+          <li><a href="#licence">Licensing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="language" role="group" aria-label="Language"><a lang="fr" hreflang="fr" href="index.html" aria-label="Français">FR</a><a lang="en" hreflang="en" href="en.html" aria-label="English" aria-current="page">EN</a></div>
+        <a class="btn btn--outline-dark btn--sm" href="EMA-Optim-Analyzer.pptx" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Slides (FR)
+        </a>
+        <a class="btn btn--primary btn--sm" href="#contact">Request a demo</a>
+        <button
+          type="button"
+          class="menu-btn"
+          id="drawer-open"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Native <dialog> + scroll-snap) -->
+  <dialog class="Drawer" id="mobile-drawer" aria-label="Mobile navigation menu">
+    <div class="Drawer-scroller">
+      <div class="Drawer-sheet">
+        <div class="Drawer-head">
+          <span class="brand"><strong class="brand__accent">EMA</strong> Solution</span>
+          <button type="button" class="Drawer-close" id="drawer-close" aria-label="Close menu" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Mobile navigation">
+          <ul class="Drawer-nav">
+            <li><a href="#modules">Modules</a></li>
+            <li><a href="#methode">Workflow</a></li>
+            <li><a href="#expertise">RF expertise</a></li>
+            <li><a href="#licence">Licensing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact &amp; demo</a></li>
+          </ul>
+        </nav>
+
+        <div class="Drawer-cta">
+          <a class="btn btn--primary" href="#contact">Request a demo</a>
+          <a class="btn btn--outline-dark" href="EMA-Optim-Analyzer.pptx" download>Download slides (French, .pptx)</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero__media" aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="assets/img/zone-800w.webp 800w, assets/img/zone-1545w.webp 1545w" sizes="(max-width: 640px) 100vw, 62vw">
+          <img src="zone.jpg" alt="" width="1545" height="1683" fetchpriority="high">
+        </picture>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="hero__badge">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            4G &amp; 5G mobile network optimization
+          </span>
+          <h1>Optim <span>Analyzer</span></h1>
+          <p class="hero__lead">
+            Automatically locate service degradation along drive test routes. Combine field measurements with OSS KPIs, Ookla and SmartCare data to investigate each incident.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contact">
+              Request a demo
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a class="btn btn--outline-dark" href="#modules">Explore the modules</a>
+            <a class="btn btn--outline-dark" href="EMA-Optim-Analyzer.pptx" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Slides (FR)
+            </a>
+          </div>
+        </div>
+
+        <ul class="hero__stats" role="list" aria-label="Optim Analyzer highlights">
+          <li class="stat-item">
+            <span class="stat-item__value">4 modules</span>
+            <span class="stat-item__label">Drive Test, Complaints, Simulation, Benchmark</span>
+          </li>
+          <li class="stat-item">
+            <span class="stat-item__value">10 users</span>
+            <span class="stat-item__label">Included in one shared team license</span>
+          </li>
+          <li class="stat-item">
+            <span class="stat-item__value">3 vendors</span>
+            <span class="stat-item__label">Guidance for Huawei, Nokia &amp; Ericsson</span>
+          </li>
+          <li class="stat-item">
+            <span class="stat-item__value">4G / 5G &amp; voice</span>
+            <span class="stat-item__label">RSRP, SINR, CQI, MOS, PRB &amp; CA</span>
+          </li>
+        </ul>
+      </div>
+
+      <small class="hero__credit">Leaflet · Tiles © Esri, Maxar, Earthstar Geographics</small>
+    </section>
+
+    <!-- Ecosystem Compatibility Strip -->
+    <div class="ecosystem">
+      <div class="container ecosystem__inner">
+        <span class="ecosystem__label">Supported data sources and vendors</span>
+        <ul class="ecosystem__list" role="list">
+          <li class="eco-pill">Nemo</li>
+          <li class="eco-pill">TEMS</li>
+          <li class="eco-pill">OSS KPIs</li>
+          <li class="eco-pill">Ookla</li>
+          <li class="eco-pill">SmartCare</li>
+          <li class="eco-pill eco-pill--vendor">Huawei</li>
+          <li class="eco-pill eco-pill--vendor">Nokia (NSN)</li>
+          <li class="eco-pill eco-pill--vendor">Ericsson</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Interactive Modules Showcase -->
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Modules</span>
+          <h2>Optim Analyzer in action</h2>
+          <p>Explore all four modules through actual screenshots. Open any image in full screen to zoom in on the details.</p>
+        </div>
+
+        <div class="modules-toolbar">
+          <div class="tablist" role="tablist" aria-label="Optim Analyzer modules">
+            <button type="button" class="tab-btn" role="tab" id="tab-drivetest" aria-selected="true" aria-controls="panel-0">Drive Test</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-reclamation" aria-selected="false" aria-controls="panel-1" tabindex="-1">Complaints</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-simulation" aria-selected="false" aria-controls="panel-2" tabindex="-1">Simulation</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-benchmark" aria-selected="false" aria-controls="panel-3" tabindex="-1">Benchmark</button>
+          </div>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="sub-tabs" id="benchmark-subtabs" aria-label="Benchmark views" hidden>
+            <button type="button" class="sub-tab-btn" aria-pressed="false">Overview</button>
+            <button type="button" class="sub-tab-btn" aria-pressed="false">Radio quality</button>
+            <button type="button" class="sub-tab-btn" aria-pressed="false">Rankings</button>
+          </div>
+
+          <div class="playback">
+            <button type="button" class="ctrl-btn" data-action="prev-slide" aria-label="Previous screenshot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button type="button" class="ctrl-btn" data-action="next-slide" aria-label="Next screenshot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+            <button type="button" class="ctrl-btn ctrl-btn--dark" data-action="toggle-play" aria-pressed="false">Pause</button>
+            <span class="slide-counter" id="slide-counter" aria-live="off">1 / 6</span>
+            <div class="progress-track" aria-hidden="true">
+              <i class="progress-track__bar" id="slide-progress"></i>
+            </div>
+            <button type="button" class="ctrl-btn" data-action="expand-slide">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              Full screen
+            </button>
+          </div>
+        </div>
+
+        <div class="stage" id="module-stage">
+          <!-- Slide 1: Drive Test -->
+          <article class="stage-panel is-active" id="panel-0" role="tabpanel" aria-labelledby="tab-drivetest" data-slide-title="Drive Test">
+            <div class="panel-copy">
+              <div>
+                <span class="eyebrow">01 · Drive Test</span>
+                <h3>Where does service degrade?</h3>
+                <ul class="panel-tags" role="list">
+                  <li class="panel-tag">Nemo &amp; TEMS</li>
+                  <li class="panel-tag">RSRP / RSRQ / SINR</li>
+                  <li class="panel-tag">MOS &amp; voice calls</li>
+                  <li class="panel-tag">Priority 1 incidents</li>
+                </ul>
+              </div>
+              <div class="panel-desc">
+                <p>Import measurements from Nemo, TEMS or another compatible tool. Optim Analyzer automatically identifies coverage gaps, poor radio quality and throughput drops along the route.</p>
+                <p>For voice services, the analysis flags dips in mean opinion score (MOS), dropped calls and failed call attempts. It also shows serving and neighboring cells at each measurement point.</p>
+              </div>
+            </div>
+            <button type="button" class="screen-frame" aria-label="Enlarge the Drive Test screenshot">
+              <picture>
+                <source type="image/webp" srcset="assets/img/visuel1-960w.webp 960w, assets/img/visuel1-1800w.webp 1800w" sizes="(max-width: 900px) 94vw, 84vw">
+                <img src="visuel1.jpg" data-full-src="visuel1.jpg" alt="Drive Test map with serving and neighboring cells and a list of priority incidents" width="3444" height="1866">
+              </picture>
+              <span class="screen-frame__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Click to zoom
+              </span>
+            </button>
+          </article>
+
+          <!-- Slide 2: Réclamation -->
+          <article class="stage-panel" id="panel-1" role="tabpanel" aria-labelledby="tab-reclamation" data-slide-title="Complaints" hidden>
+            <div class="panel-copy">
+              <div>
+                <span class="eyebrow">02 · Customer complaints</span>
+                <h3>Weak coverage or congestion?</h3>
+                <ul class="panel-tags" role="list">
+                  <li class="panel-tag">Nearby sites &amp; azimuths</li>
+                  <li class="panel-tag">Busy-hour PRB utilization</li>
+                  <li class="panel-tag">OSS + Ookla + SmartCare</li>
+                </ul>
+              </div>
+              <div class="panel-desc">
+                <p>The map shows the customer’s location relative to nearby sites. In this example, the three closest sites are 461, 487 and 528 meters away.</p>
+                <p>The module combines field measurements, Ookla and SmartCare data with OSS KPIs and alarms. Engineers can check busy-hour PRB utilization to distinguish coverage problems from congestion.</p>
+              </div>
+            </div>
+            <button type="button" class="screen-frame" aria-label="Enlarge the Complaints screenshot">
+              <picture>
+                <source type="image/webp" srcset="assets/img/visuel0-960w.webp 960w, assets/img/visuel0-1800w.webp 1800w" sizes="(max-width: 900px) 94vw, 84vw">
+                <img src="visuel0.jpg" data-full-src="visuel0.jpg" alt="Complaint location, nearby sites and busy-hour PRB utilization" width="3444" height="1798" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+              <span class="screen-frame__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Click to zoom
+              </span>
+            </button>
+          </article>
+
+          <!-- Slide 3: Simulation -->
+          <article class="stage-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-simulation" data-slide-title="RF Simulation" hidden>
+            <div class="panel-copy">
+              <div>
+                <span class="eyebrow">03 · RF simulation</span>
+                <h3>Outdoor and indoor coverage</h3>
+                <ul class="panel-tags" role="list">
+                  <li class="panel-tag">2D &amp; 3D mapping</li>
+                  <li class="panel-tag">Antenna height, tilt &amp; power</li>
+                  <li class="panel-tag">Area by RSRP range</li>
+                </ul>
+              </div>
+              <div class="panel-desc">
+                <p>The simulator combines 2D and 3D geographic data with site configuration parameters to predict coverage before a field visit.</p>
+                <p>It uses antenna height, mechanical and electrical tilt, antenna type and transmit power to estimate RSRP and calculate the percentage of the area in each signal strength range.</p>
+              </div>
+            </div>
+            <button type="button" class="screen-frame" aria-label="Enlarge the simulation map">
+              <picture>
+                <source type="image/webp" srcset="assets/img/visuel5-960w.webp 960w, assets/img/visuel5-1800w.webp 1800w" sizes="(max-width: 900px) 94vw, 84vw">
+                <img src="visuel5.jpg" data-full-src="visuel5.jpg" alt="RF simulation map showing predicted signal strength and area by RSRP range" width="2160" height="1696" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+              <span class="screen-frame__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Click to zoom
+              </span>
+            </button>
+          </article>
+
+          <!-- Slide 4: Benchmark Synthèse -->
+          <article class="stage-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-benchmark" data-slide-title="Benchmark · Overview" hidden>
+            <div class="panel-copy">
+              <div>
+                <span class="eyebrow">04 · Benchmark · Overview</span>
+                <h3>A 91 Mbps gap between the top two operators</h3>
+                <ul class="panel-tags" role="list">
+                  <li class="panel-tag">335.9 vs. 244.9 Mbps</li>
+                  <li class="panel-tag">LTE-CA &amp; NR-CA</li>
+                  <li class="panel-tag">256-QAM modulation</li>
+                </ul>
+              </div>
+              <div class="panel-desc">
+                <p>The fastest operator averaged 335.9 Mbps on the downlink. The other two averaged 244.9 and 224.4 Mbps.</p>
+                <p>The leading operator achieved higher throughput despite a weaker median RSRP (−94.4 vs. −86.4 dBm). The report lets engineers compare time on 5G, carrier aggregation and modulation to investigate the gap.</p>
+              </div>
+            </div>
+            <button type="button" class="screen-frame" aria-label="Enlarge the benchmark overview">
+              <picture>
+                <source type="image/webp" srcset="assets/img/visuel4-960w.webp 960w, assets/img/visuel4-1800w.webp 1800w" sizes="(max-width: 900px) 94vw, 84vw">
+                <img src="visuel4.jpg" data-full-src="visuel4.jpg" alt="Dashboard comparing average download speeds and radio conditions across three operators" width="2388" height="1208" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+              <span class="screen-frame__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Click to zoom
+              </span>
+            </button>
+          </article>
+
+          <!-- Slide 5: Benchmark Qualité -->
+          <article class="stage-panel" id="panel-4" role="tabpanel" aria-labelledby="tab-benchmark" data-slide-title="Benchmark · Radio quality" hidden>
+            <div class="panel-copy">
+              <div>
+                <span class="eyebrow">04 · Benchmark · Radio quality</span>
+                <h3>Radio quality by operator</h3>
+                <ul class="panel-tags" role="list">
+                  <li class="panel-tag">Median RSRP, SINR &amp; CQI</li>
+                  <li class="panel-tag">4G / 5G split</li>
+                  <li class="panel-tag">Breakdown by band</li>
+                </ul>
+              </div>
+              <div class="panel-desc">
+                <p>The report shows median reference signal power (RSRP), signal quality (SINR) and channel quality (CQI) on separate scales. Missing values remain distinct from zero.</p>
+                <p>The breakdown by band covers n1, n28, n78 and LTE bands from 800 to 2600 MHz, so engineers can interpret each measurement in context.</p>
+              </div>
+            </div>
+            <button type="button" class="screen-frame" aria-label="Enlarge the radio quality comparison">
+              <picture>
+                <source type="image/webp" srcset="assets/img/visuel3-960w.webp 960w, assets/img/visuel3-1800w.webp 1800w" sizes="(max-width: 900px) 94vw, 84vw">
+                <img src="visuel3.jpg" data-full-src="visuel3.jpg" alt="Median RSRP, SINR and CQI for three operators" width="2298" height="1198" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+              <span class="screen-frame__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Click to zoom
+              </span>
+            </button>
+          </article>
+
+          <!-- Slide 6: Benchmark Classement -->
+          <article class="stage-panel" id="panel-5" role="tabpanel" aria-labelledby="tab-benchmark" data-slide-title="Benchmark · Rankings" hidden>
+            <div class="panel-copy">
+              <div>
+                <span class="eyebrow">04 · Benchmark · Rankings</span>
+                <h3>How the three operators rank</h3>
+                <ul class="panel-tags" role="list">
+                  <li class="panel-tag">Downlink rankings</li>
+                  <li class="panel-tag">Time on LTE / 5G / TDD n78</li>
+                  <li class="panel-tag">Cell inventory</li>
+                </ul>
+              </div>
+              <div class="panel-desc">
+                <p>The report ranks operators by average downlink throughput and compares the proportion of active time spent on 4G, 5G and the n78 TDD band.</p>
+                <p>Examine the LTE and NR serving cells observed on each band to investigate performance differences along the route.</p>
+              </div>
+            </div>
+            <button type="button" class="screen-frame" aria-label="Enlarge the benchmark rankings">
+              <picture>
+                <source type="image/webp" srcset="assets/img/visuel2-960w.webp 960w, assets/img/visuel2-1800w.webp 1800w" sizes="(max-width: 900px) 94vw, 84vw">
+                <img src="visuel2.jpg" data-full-src="visuel2.jpg" alt="Operator rankings by download speed, time on each technology and serving cells by band" width="2302" height="1246" loading="lazy" fetchpriority="low" decoding="async">
+              </picture>
+              <span class="screen-frame__badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                Click to zoom
+              </span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Workflow -->
+    <section class="section section--subtle" id="methode">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Workflow</span>
+          <h2>From drive test exports to network decisions</h2>
+          <p>A shared workflow reduces manual data handling and gives the whole team a consistent basis for diagnosis.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">01</span>
+            <h3>Import your data</h3>
+            <p>Load Nemo, TEMS or other compatible exports alongside OSS KPIs, Ookla and SmartCare measurements, site records and geographic data.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">02</span>
+            <h3>Correlate measurements automatically</h3>
+            <p>Optim Analyzer maps radio and voice incidents and compares coverage, interference and PRB utilization with the 4G and 5G configuration.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">03</span>
+            <h3>Prioritize actions</h3>
+            <p>Review vendor-specific recommendations, test scenarios in the RF simulator and share reports with your team.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Radio Expertise (Dark) -->
+    <section class="section section--dark expertise" id="expertise">
+      <div class="container expertise-grid">
+        <div class="expertise__copy">
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>RF expertise</span>
+          <h2>How does Optim Analyzer recommend actions?</h2>
+          <p>Optim Analyzer draws on official technical documentation from <strong>Huawei</strong>, <strong>Nokia (NSN)</strong> and <strong>Ericsson</strong>. It also incorporates years of field experience from radio optimization engineers.</p>
+          <p>When throughput drops, engineers check signal quality, time on 5G, modulation and cell PRB utilization before deciding whether to adjust parameters or add capacity.</p>
+
+          <ul class="vendor-cards" role="list" aria-label="Supported vendors">
+            <li class="vendor-card">
+              <span class="vendor-card__name">Huawei</span>
+              <span class="vendor-card__detail">4G &amp; 5G parameters and rules</span>
+            </li>
+            <li class="vendor-card">
+              <span class="vendor-card__name">Nokia (NSN)</span>
+              <span class="vendor-card__detail">RF documentation &amp; tuning</span>
+            </li>
+            <li class="vendor-card">
+              <span class="vendor-card__name">Ericsson</span>
+              <span class="vendor-card__detail">Optimization &amp; capacity</span>
+            </li>
+          </ul>
+        </div>
+
+        <ul class="pillars-list" role="list">
+          <li class="pillar-item">
+            <span class="pillar-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </span>
+            <div>
+              <h3>Evidence for each diagnosis</h3>
+              <p>Engineers can check each throughput or quality gap against radio measurements, the active band and cell load.</p>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+            <div>
+              <h3>Incident priorities</h3>
+              <p>The platform ranks coverage, SINR and voice quality issues by severity so teams can focus on the most affected areas.</p>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <span class="pillar-item__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div>
+              <h3>Consistent criteria across teams</h3>
+              <p>Radio engineers share the same analysis method, thresholds and report formats for technical reviews.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Licence Section -->
+    <section class="section" id="licence">
+      <div class="container">
+        <div class="licence-card">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Team license</span>
+            <h2>One license for 10 users</h2>
+            <p class="licence-card__lead">Your team can analyze every campaign using the same tools and diagnostic criteria.</p>
+
+            <ul class="licence-perks" role="list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Full access to Drive Test, Complaints, RF Simulation and Benchmark
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Recommendations for Huawei, Nokia (NSN) and Ericsson equipment
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                A detailed presentation and a demo tailored to your use cases
+              </li>
+            </ul>
+          </div>
+
+          <div class="licence-cta-box">
+            <div class="licence-cta-box__seats">
+              <span class="licence-cta-box__num">10</span>
+              <span class="licence-cta-box__unit">users per license</span>
+            </div>
+            <p class="licence-cta-box__note">Schedule a technical demo with our engineers or download the full presentation.</p>
+            <a class="btn btn--primary" href="#contact">Request a demo</a>
+            <a class="btn btn--outline-dark" href="EMA-Optim-Analyzer.pptx" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download slides (French, .pptx)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Native Exclusive Accordion) -->
+    <section class="section section--subtle" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Frequently asked questions</span>
+          <h2>About Optim Analyzer</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="faq" open>
+            <summary>
+              <span>Which drive test tools does Optim Analyzer support?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">
+              <p>Optim Analyzer imports data directly from <strong>Nemo</strong>, <strong>TEMS</strong> and other compatible measurement tools. It automatically detects coverage gaps, poor radio quality, throughput drops, low MOS scores, dropped calls and failed call attempts.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span>Which data sources can I combine?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">
+              <p>The platform combines drive test measurements with <strong>OSS KPIs</strong> (including busy-hour PRB utilization), data from <strong>Ookla</strong>, <strong>SmartCare</strong> and your site database. RF simulation also uses 2D and 3D geographic data.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span>Which vendors do the technical recommendations cover?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">
+              <p>The recommendations draw on technical documentation from <strong>Huawei</strong>, <strong>Nokia (NSN)</strong> and <strong>Ericsson</strong>. Radio optimization engineers contribute field experience to help teams tailor checks to local conditions.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary>
+              <span>How does team licensing work?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-item__body">
+              <p>A single license covers up to <strong>10 users</strong>. The team shares one platform, analysis thresholds and report formats across campaigns.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Demo Request Section -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div>
+            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Contact &amp; demos</span>
+            <h2 class="contact-info__title">Request an Optim Analyzer demo</h2>
+            <p class="contact-info__lead">See how Optim Analyzer helps your team analyze drive tests, investigate complaints and compare 4G and 5G networks.</p>
+          </div>
+
+          <ul class="contact-checklist" role="list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>A demo focused on your priorities across the four modules</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Multi-operator reports and vendor-specific recommendations</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Licensing for 10 users and help getting started</span>
+            </li>
+          </ul>
+
+          <div class="deck-card">
+            <span class="deck-card__title">Want to share the slides with your team?</span>
+            <p>Download the full presentation <strong>EMA-Optim-Analyzer.pptx</strong> in French for your engineering team or network management.</p>
+            <div>
+              <a class="btn btn--outline-light btn--sm" href="EMA-Optim-Analyzer.pptx" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download EMA-Optim-Analyzer.pptx (French)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <form class="demo-form" id="demo-form" method="POST" action="#contact" aria-labelledby="demo-form-heading" novalidate>
+            <h3 id="demo-form-heading" class="contact-form-card__title">Schedule your demo</h3>
+
+            <!-- Anti-spam honeypot -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="full-name">Full name <span class="field__req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="full_name"
+                  autocomplete="name"
+                  enterkeyhint="next"
+                  maxlength="100"
+                  required
+                  aria-describedby="full-name-error"
+                >
+                <span class="field__error" id="full-name-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="work-email">Work email <span class="field__req" aria-hidden="true">*</span></label>
+                <input
+                  type="email"
+                  id="work-email"
+                  name="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="next"
+                  maxlength="140"
+                  required
+                  aria-describedby="work-email-error"
+                >
+                <span class="field__error" id="work-email-error"></span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="company">Operator / Company <span class="field__req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="company"
+                  name="company"
+                  autocomplete="organization"
+                  enterkeyhint="next"
+                  maxlength="120"
+                  required
+                  aria-describedby="company-error"
+                >
+                <span class="field__error" id="company-error"></span>
+              </div>
+
+              <div class="field">
+                <label for="phone">Phone <span class="field__hint">(optional)</span></label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  inputmode="tel"
+                  autocomplete="tel"
+                  enterkeyhint="next"
+                  maxlength="40"
+                >
+              </div>
+            </div>
+
+            <fieldset class="modules-fieldset">
+              <legend>Modules of interest</legend>
+              <div class="checkbox-grid">
+                <div class="check-item">
+                  <input type="checkbox" id="mod-dt" name="modules" value="Drive Test" checked>
+                  <label for="mod-dt">Drive Test (Nemo / TEMS)</label>
+                </div>
+                <div class="check-item">
+                  <input type="checkbox" id="mod-rec" name="modules" value="Complaints">
+                  <label for="mod-rec">Complaint investigation</label>
+                </div>
+                <div class="check-item">
+                  <input type="checkbox" id="mod-sim" name="modules" value="RF Simulation">
+                  <label for="mod-sim">2D / 3D RF simulation</label>
+                </div>
+                <div class="check-item">
+                  <input type="checkbox" id="mod-bench" name="modules" value="Benchmark">
+                  <label for="mod-bench">Multi-operator benchmarking</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="message">Tell us about your needs or ask a question <span class="field__hint">(optional)</span></label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                maxlength="1200"
+                enterkeyhint="done"
+                placeholder="For example, your radio team’s size, current tools and the issues you want to investigate"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary" id="demo-submit">Request a demo</button>
+              <span class="form-note">Fields marked * are required.</span>
+            </div>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#haut">
+            <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#0c2139" stroke="#72f4c1" stroke-opacity="0.35" stroke-width="2"/>
+              <path d="M32 32L49 17A22.5 22.5 0 0 1 54.5 32H32Z" fill="#72f4c1"/>
+              <path d="M32 32L15 47A22.5 22.5 0 0 1 9.5 32H32Z" fill="#21acfa" fill-opacity="0.88"/>
+              <path d="M32 32L24 11A22.5 22.5 0 0 1 40 11L32 32Z" fill="#72f4c1" fill-opacity="0.35"/>
+              <circle cx="32" cy="32" r="5" fill="#ffffff"/>
+            </svg>
+            <span><strong class="brand__accent">EMA</strong> Solution</span>
+          </a>
+          <p>Optim Analyzer helps radio engineers analyze drive tests, benchmark mobile networks, investigate complaints and simulate coverage.</p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links">
+            <li><a href="#modules">Modules</a></li>
+            <li><a href="#methode">Workflow</a></li>
+            <li><a href="#expertise">RF expertise</a></li>
+            <li><a href="#licence">Licensing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Request a demo</a></li>
+            <li><a href="EMA-Optim-Analyzer.pptx" download>Slides (FR)</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© EMA Solution — Optim Analyzer · Leaflet · Tiles © Esri, Maxar, Earthstar Geographics</span>
+        <a href="#haut">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Lightbox (Native <dialog>) -->
+  <dialog class="lightbox" id="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox__stage" id="lightbox-stage">
+      <img class="lightbox__img" id="lightbox-img" alt="">
+    </div>
+    <div class="lightbox__bar">
+      <h1 class="lightbox__title" id="lightbox-title">Optim Analyzer screenshot</h1>
+      <button type="button" class="lightbox__btn" data-action="prev-slide">← Previous</button>
+      <button type="button" class="lightbox__btn" data-action="toggle-play" aria-pressed="false">Pause</button>
+      <button type="button" class="lightbox__btn" data-action="next-slide">Next →</button>
+      <button type="button" class="lightbox__btn" id="lightbox-zoom" aria-pressed="false">Zoom +</button>
+      <button type="button" class="lightbox__btn lightbox__btn--close" id="lightbox-close" autofocus>Close</button>
+    </div>
+  </dialog>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

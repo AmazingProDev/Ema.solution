@@ -1,0 +1,66 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/en.html",
+      "permanent": false,
+      "has": [
+        {
+          "type": "cookie",
+          "key": "ema_lang",
+          "value": "en"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/en.html",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "[A-Z]{2}"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "ema_lang"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "(MA|FR|MC|DZ|TN|BE|CH|LU|SN|CI|BJ|BF|BI|CM|CF|TD|KM|CG|CD|DJ|GA|GN|GQ|MG|ML|MR|MU|NE|RW|SC|TG|HT|VU|GF|GP|MQ|RE|YT|PF|NC|PM|WF|BL|MF)"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "destination": "/en.html",
+      "permanent": false,
+      "has": [
+        {
+          "type": "header",
+          "key": "accept-language"
+        }
+      ],
+      "missing": [
+        {
+          "type": "cookie",
+          "key": "ema_lang"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "[A-Z]{2}"
+        },
+        {
+          "type": "header",
+          "key": "accept-language",
+          "value": "[fF][rR].*"
+        }
+      ]
+    }
+  ]
+}

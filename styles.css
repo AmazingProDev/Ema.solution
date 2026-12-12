@@ -1888,3 +1888,15 @@ h3 {
     transition: none;
   }
 }
+
+/* Language selector */
+.language {display:inline-flex;flex:none;align-items:center;padding:3px;border:1px solid #607887;border-radius:999px;background:#102b40}
+.language a {display:grid;place-items:center;min-width:38px;min-height:34px;border-radius:999px;color:#fff;font:700 .85rem/1 'Plus Jakarta Sans',sans-serif;text-decoration:none}
+.language a:hover {background:#24485c}
+.language a[aria-current] {color:#08192d;background:#72f4c1}
+.language a:focus-visible {outline:2px solid white;outline-offset:2px}
+@media(max-width:1350px){.nav-actions .btn--outline-dark{display:none}}
+@media(max-width:1160px){.nav-links{display:none}.menu-btn{display:inline-flex}}
+@media(max-width:900px){.nav-actions .btn--primary{display:none}}
+@media(max-width:550px){.nav-bar,.nav-actions{gap:6px}.nav-bar>nav{display:none}.nav-bar .brand{font-size:1.05rem;gap:6px}.nav-bar .brand__mark{width:28px;height:28px}.language a{min-width:34px}}
+@media(max-width:370px){.nav-bar .brand__mark{display:none}.nav-bar .brand{font-size:.96rem}}
